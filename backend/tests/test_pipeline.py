@@ -17,8 +17,8 @@ sys.path.insert(0, str(ROOT))
 
 # Isolate test database before importing app
 _tmp = tempfile.TemporaryDirectory()
-os.environ["DOCINTEL_DATA_DIR"] = _tmp.name
-os.environ["DOCINTEL_DB_PATH"] = str(Path(_tmp.name) / "test.db")
+os.environ["PAPERMIND_DATA_DIR"] = _tmp.name
+os.environ["PAPERMIND_DB_PATH"] = str(Path(_tmp.name) / "test.db")
 os.environ["ENABLE_OCR"] = "false"  # Fast unit/API tests; OCR tested explicitly on preprocessing
 
 from app.db import init_db

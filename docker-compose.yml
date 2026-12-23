@@ -3,8 +3,8 @@ services:
   postgres:
     image: pgvector/pgvector:pg16
     environment:
-      POSTGRES_DB: docintel
-      POSTGRES_USER: docintel
+      POSTGRES_DB: papermind
+      POSTGRES_USER: papermind
       POSTGRES_PASSWORD: change_me
     ports:
       - "5432:5432"

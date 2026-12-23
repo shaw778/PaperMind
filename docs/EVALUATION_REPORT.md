@@ -29,7 +29,7 @@ All metrics below were **actually measured** by running `evaluation/evaluate.py`
 | `ledger_008_multisheet.xlsx` | completed | No | 170.89 | 100.0% | Yes | duplicate_invoice |
 | `inv_009_export.csv` | completed | No | 2.5 | 100.0% | No | OK |
 | `corrupted_010.pdf` | failed | No | 0.31 | N/A | N/A | Corrupted or unreadable PDF: Stream has ended unexpectedly |
-| `corrupted_011.png` | failed | No | 42.59 | N/A | N/A | Corrupted or unreadable image: cannot identify image file 'C:\\Users\\masfi\\OneDrive\\Documents\\Projects\\DocIntelligence\\evaluation\\dataset\\corrupted_011.png' |
+| `corrupted_011.png` | failed | No | 42.59 | N/A | N/A | Corrupted or unreadable image: cannot identify image file 'C:\\Users\\masfi\\OneDrive\\Documents\\Projects\\PaperMind\\evaluation\\dataset\\corrupted_011.png' |
 
 ## Key Observations
 

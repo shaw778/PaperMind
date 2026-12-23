@@ -38,7 +38,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(
-    title="AI-Powered Document Intelligence System API",
+    title="PaperMind API",
     version="1.0.0",
     description=(
         "REST API for multi-format document ingestion (PDF, images, Excel, CSV), "
@@ -59,7 +59,7 @@ app.add_middleware(
 
 @app.get("/api/health")
 def health_check() -> dict[str, str]:
-    return {"status": "ok", "service": "doc-intelligence-api"}
+    return {"status": "ok", "service": "papermind-api"}
 
 
 @app.post("/api/documents/upload", response_model=UploadResponse, status_code=202)

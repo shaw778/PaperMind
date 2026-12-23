@@ -203,7 +203,7 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <div className="brand">
-          <h1><FileText size={22} color="#4f8cff" /> DocIntelligence</h1>
+          <h1><FileText size={22} color="#4f8cff" /> PaperMind</h1>
           <p>AI-Powered Financial Document Processing, Validation &amp; Cross-Verification</p>
         </div>
         <div className="tabs">

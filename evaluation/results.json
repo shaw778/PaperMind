@@ -516,7 +516,7 @@
       "expected_status": "failed",
       "actual_status": "failed",
       "processing_time_ms": 42.59,
-      "error": "Corrupted or unreadable image: cannot identify image file 'C:\\\\Users\\\\masfi\\\\OneDrive\\\\Documents\\\\Projects\\\\DocIntelligence\\\\evaluation\\\\dataset\\\\corrupted_011.png'"
+      "error": "Corrupted or unreadable image: cannot identify image file 'C:\\\\Users\\\\masfi\\\\OneDrive\\\\Documents\\\\Projects\\\\PaperMind\\\\evaluation\\\\dataset\\\\corrupted_011.png'"
     }
   ]
 }

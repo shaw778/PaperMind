@@ -16,7 +16,7 @@ from .validator import run_cross_verification, validate_invoice
 
 logger = logging.getLogger(__name__)
 
-_executor = ThreadPoolExecutor(max_workers=MAX_WORKERS, thread_name_prefix="docintel-worker")
+_executor = ThreadPoolExecutor(max_workers=MAX_WORKERS, thread_name_prefix="papermind-worker")
 
 
 def refresh_search_index() -> int:

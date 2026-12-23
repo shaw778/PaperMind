@@ -1,4 +1,4 @@
-"""Generate a realistic labeled test dataset for DocIntelligence evaluation."""
+"""Generate a realistic labeled test dataset for PaperMind evaluation."""
 from __future__ import annotations
 
 import csv

@@ -1,4 +1,4 @@
-# AI-Powered Document Intelligence System (`DocIntelligence`)
+# PaperMind — AI-Powered Document Intelligence System
 
 End-to-end financial document processing platform built for automated ingestion, OCR, structured AI/NLP extraction, validation, cross-verification (**PDF ↔ PDF** and **PDF ↔ Excel/CSV**), keyword & semantic search, and manual review.
 
