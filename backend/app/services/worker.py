@@ -258,9 +258,72 @@ def enqueue_document(doc_id: str) -> None:
     _executor.submit(execute_document_job, doc_id)
 
 
+def _load_cross_verification_records(conn: Any) -> list[dict[str, Any]]:
+    records = _load_existing_invoices(conn)
+    seen_keys = {
+        (r["document_id"], (r.get("invoice_number") or "").strip().upper())
+        for r in records
+        if r.get("invoice_number")
+    }
+
+    # Expand multi-invoice spreadsheet sheets so every invoice row participates in reconciliation
+    sheet_rows = conn.execute(
+        """
+        SELECT dp.document_id, dp.source_label, dp.structured_rows_json, d.filename, d.file_type
+        FROM document_pages dp
+        JOIN documents d ON d.id = dp.document_id
+        WHERE d.status = 'completed' AND d.file_type = 'spreadsheet' AND dp.structured_rows_json IS NOT NULL
+        """
+    ).fetchall()
+
+    def _pick(row: dict[str, Any], candidates: list[str]) -> Any:
+        lower_map = {str(k).lower().strip(): v for k, v in row.items()}
+        for c in candidates:
+            if c in lower_map and lower_map[c] not in (None, ""):
+                return lower_map[c]
+        for k, v in lower_map.items():
+            for c in candidates:
+                if c in k and v not in (None, ""):
+                    return v
+        return None
+
+    for sr in sheet_rows:
+        parsed_rows = parse_json_field(sr["structured_rows_json"], [])
+        for row in parsed_rows:
+            inv_num = _pick(row, ["invoice_number", "invoice no", "invoice #", "inv_no", "invoice_id"])
+            if not inv_num:
+                continue
+            inv_norm = str(inv_num).strip().upper()
+            key = (sr["document_id"], inv_norm)
+            if key in seen_keys:
+                continue
+            seen_keys.add(key)
+
+            def _to_float(val: Any) -> float | None:
+                try:
+                    return float(val) if val not in (None, "") else None
+                except (TypeError, ValueError):
+                    return None
+
+            inv_date = _pick(row, ["invoice_date", "date", "inv_date", "issue_date"])
+            records.append(
+                {
+                    "document_id": sr["document_id"],
+                    "filename": f"{sr['filename']} ({sr['source_label']})",
+                    "file_type": sr["file_type"],
+                    "invoice_number": inv_norm,
+                    "invoice_date": str(inv_date).strip() if inv_date else None,
+                    "subtotal": _to_float(_pick(row, ["subtotal", "sub_total", "net_amount"])),
+                    "tax": _to_float(_pick(row, ["tax", "vat", "gst", "tax_amount"])),
+                    "total": _to_float(_pick(row, ["total", "grand_total", "total_amount", "amount_due"])),
+                }
+            )
+    return records
+
+
 def run_and_store_cross_verification() -> list[dict[str, Any]]:
     with db_session() as conn:
-        records = _load_existing_invoices(conn)
+        records = _load_cross_verification_records(conn)
         results = run_cross_verification(records)
         now = utc_now_iso()
         conn.execute("DELETE FROM cross_verifications")

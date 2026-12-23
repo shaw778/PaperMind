@@ -203,7 +203,17 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <div className="brand">
-          <h1><FileText size={22} color="#4f8cff" /> PaperMind</h1>
+          <h1>
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="7" y="2" width="17" height="20" rx="2.5" fill="#1a2340" stroke="#4f8cff" strokeOpacity="0.45" strokeWidth="1.6" />
+              <rect x="4" y="4.5" width="17" height="20" rx="2.5" fill="#131a2e" stroke="#4f8cff" strokeOpacity="0.72" strokeWidth="1.6" />
+              <rect x="1.5" y="7" width="17" height="19.5" rx="2.5" fill="#0b1020" stroke="#4f8cff" strokeWidth="1.8" />
+              <line x1="5" y1="12" x2="15" y2="12" stroke="#4f8cff" strokeWidth="1.6" strokeLinecap="round" />
+              <line x1="5" y1="16" x2="15" y2="16" stroke="#7dd3fc" strokeWidth="1.5" strokeLinecap="round" />
+              <line x1="5" y1="20" x2="11.5" y2="20" stroke="#7dd3fc" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+            PaperMind
+          </h1>
           <p>AI-Powered Financial Document Processing, Validation &amp; Cross-Verification</p>
         </div>
         <div className="tabs">
