@@ -1,0 +1,137 @@
+{
+  "inv_001_clean.pdf": {
+    "expected_status": "completed",
+    "expected_review": false,
+    "fields": {
+      "invoice_number": "INV-2026-001",
+      "invoice_date": "2026-03-10",
+      "supplier_name": "Acme Logistics Ltd",
+      "customer_name": "Northstar Retail Inc",
+      "subtotal": 700.0,
+      "tax": 70.0,
+      "total": 770.0,
+      "currency": "USD"
+    }
+  },
+  "inv_002_multipage.pdf": {
+    "expected_status": "completed",
+    "expected_review": false,
+    "fields": {
+      "invoice_number": "INV-2026-002",
+      "invoice_date": "2026-03-14",
+      "supplier_name": "Summit Cloud Corp",
+      "customer_name": "Evergreen Foods LLC",
+      "subtotal": 1500.0,
+      "tax": 150.0,
+      "total": 1650.0,
+      "currency": "USD"
+    }
+  },
+  "inv_003_math_error.pdf": {
+    "expected_status": "completed",
+    "expected_review": true,
+    "expected_rule": "total_calculation_mismatch",
+    "fields": {
+      "invoice_number": "INV-2026-003",
+      "invoice_date": "2026-03-18",
+      "supplier_name": "Delta Office Supplies",
+      "customer_name": "Bluewave Tech",
+      "subtotal": 600.0,
+      "tax": 60.0,
+      "total": 695.0,
+      "currency": "USD"
+    }
+  },
+  "inv_004_missing_fields.pdf": {
+    "expected_status": "completed",
+    "expected_review": true,
+    "expected_rule": "missing_required_field",
+    "fields": {
+      "invoice_number": null,
+      "invoice_date": "2026-03-20",
+      "supplier_name": "Papertrail Services",
+      "customer_name": "Horizon Corp",
+      "subtotal": 300.0,
+      "tax": null,
+      "total": null,
+      "currency": "EUR"
+    }
+  },
+  "inv_005_duplicate.pdf": {
+    "expected_status": "completed",
+    "expected_review": true,
+    "expected_rule": "duplicate_invoice",
+    "fields": {
+      "invoice_number": "INV-2026-001",
+      "invoice_date": "2026-03-10",
+      "supplier_name": "Acme Logistics Ltd",
+      "customer_name": "Northstar Retail Inc",
+      "subtotal": 700.0,
+      "tax": 70.0,
+      "total": 770.0,
+      "currency": "USD"
+    }
+  },
+  "inv_006_clean_scan.png": {
+    "expected_status": "completed",
+    "expected_review": false,
+    "fields": {
+      "invoice_number": "INV-2026-006",
+      "invoice_date": "2026-03-22",
+      "supplier_name": "Apex Hosting Inc",
+      "customer_name": "Vertex Labs",
+      "subtotal": 800.0,
+      "tax": 80.0,
+      "total": 880.0,
+      "currency": "USD"
+    }
+  },
+  "inv_007_noisy_scan.jpg": {
+    "expected_status": "completed",
+    "expected_review": false,
+    "fields": {
+      "invoice_number": "INV-2026-007",
+      "invoice_date": "2026-03-25",
+      "supplier_name": "Orion Security Co",
+      "customer_name": "Metro Health",
+      "subtotal": 800.0,
+      "tax": 80.0,
+      "total": 880.0,
+      "currency": "USD"
+    }
+  },
+  "ledger_008_multisheet.xlsx": {
+    "expected_status": "completed",
+    "expected_review": false,
+    "fields": {
+      "invoice_number": "INV-2026-001",
+      "invoice_date": "2026-03-10",
+      "supplier_name": "Acme Logistics Ltd",
+      "customer_name": "Northstar Retail Inc",
+      "subtotal": 700.0,
+      "tax": 70.0,
+      "total": 770.0,
+      "currency": "USD"
+    }
+  },
+  "inv_009_export.csv": {
+    "expected_status": "completed",
+    "expected_review": false,
+    "fields": {
+      "invoice_number": "INV-2026-009",
+      "invoice_date": "2026-03-28",
+      "supplier_name": "GreenLeaf Packaging",
+      "customer_name": "Urban Mart",
+      "subtotal": 250.0,
+      "tax": 25.0,
+      "total": 275.0,
+      "currency": "USD"
+    }
+  },
+  "corrupted_010.pdf": {
+    "expected_status": "failed"
+  },
+  "corrupted_011.png": {
+    "expected_status": "failed"
+  }
+}

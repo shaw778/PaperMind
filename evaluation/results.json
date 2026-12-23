@@ -1,0 +1,522 @@
+{
+  "summary": {
+    "total_documents": 11,
+    "valid_documents_total": 9,
+    "valid_documents_succeeded": 9,
+    "document_success_rate_pct": 100.0,
+    "document_failure_rate_pct": 0.0,
+    "corrupted_documents_total": 2,
+    "corrupted_safely_rejected": 2,
+    "field_extraction_accuracy_pct": 100.0,
+    "fields_correct": 72,
+    "fields_total": 72,
+    "validation_accuracy_pct": 77.78,
+    "avg_processing_time_ms": 1506.97,
+    "max_processing_time_ms": 11534.96,
+    "min_processing_time_ms": 0.31
+  },
+  "documents": [
+    {
+      "filename": "inv_001_clean.pdf",
+      "file_type": "pdf",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "ocr_used": false,
+      "processing_time_ms": 5.07,
+      "field_accuracy_pct": 100.0,
+      "needs_manual_review": false,
+      "validation_rules": [],
+      "fields": {
+        "invoice_number": {
+          "expected": "INV-2026-001",
+          "actual": "INV-2026-001",
+          "match": true
+        },
+        "invoice_date": {
+          "expected": "2026-03-10",
+          "actual": "2026-03-10",
+          "match": true
+        },
+        "supplier_name": {
+          "expected": "Acme Logistics Ltd",
+          "actual": "Acme Logistics Ltd",
+          "match": true
+        },
+        "customer_name": {
+          "expected": "Northstar Retail Inc",
+          "actual": "Northstar Retail Inc",
+          "match": true
+        },
+        "subtotal": {
+          "expected": 700.0,
+          "actual": 700.0,
+          "match": true
+        },
+        "tax": {
+          "expected": 70.0,
+          "actual": 70.0,
+          "match": true
+        },
+        "total": {
+          "expected": 770.0,
+          "actual": 770.0,
+          "match": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "match": true
+        }
+      }
+    },
+    {
+      "filename": "inv_002_multipage.pdf",
+      "file_type": "pdf",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "ocr_used": false,
+      "processing_time_ms": 2.94,
+      "field_accuracy_pct": 100.0,
+      "needs_manual_review": false,
+      "validation_rules": [],
+      "fields": {
+        "invoice_number": {
+          "expected": "INV-2026-002",
+          "actual": "INV-2026-002",
+          "match": true
+        },
+        "invoice_date": {
+          "expected": "2026-03-14",
+          "actual": "2026-03-14",
+          "match": true
+        },
+        "supplier_name": {
+          "expected": "Summit Cloud Corp",
+          "actual": "Summit Cloud Corp",
+          "match": true
+        },
+        "customer_name": {
+          "expected": "Evergreen Foods LLC",
+          "actual": "Evergreen Foods LLC",
+          "match": true
+        },
+        "subtotal": {
+          "expected": 1500.0,
+          "actual": 1500.0,
+          "match": true
+        },
+        "tax": {
+          "expected": 150.0,
+          "actual": 150.0,
+          "match": true
+        },
+        "total": {
+          "expected": 1650.0,
+          "actual": 1650.0,
+          "match": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "match": true
+        }
+      }
+    },
+    {
+      "filename": "inv_003_math_error.pdf",
+      "file_type": "pdf",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "ocr_used": false,
+      "processing_time_ms": 1.91,
+      "field_accuracy_pct": 100.0,
+      "needs_manual_review": true,
+      "validation_rules": [
+        "total_calculation_mismatch"
+      ],
+      "fields": {
+        "invoice_number": {
+          "expected": "INV-2026-003",
+          "actual": "INV-2026-003",
+          "match": true
+        },
+        "invoice_date": {
+          "expected": "2026-03-18",
+          "actual": "2026-03-18",
+          "match": true
+        },
+        "supplier_name": {
+          "expected": "Delta Office Supplies",
+          "actual": "Delta Office Supplies",
+          "match": true
+        },
+        "customer_name": {
+          "expected": "Bluewave Tech",
+          "actual": "Bluewave Tech",
+          "match": true
+        },
+        "subtotal": {
+          "expected": 600.0,
+          "actual": 600.0,
+          "match": true
+        },
+        "tax": {
+          "expected": 60.0,
+          "actual": 60.0,
+          "match": true
+        },
+        "total": {
+          "expected": 695.0,
+          "actual": 695.0,
+          "match": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "match": true
+        }
+      }
+    },
+    {
+      "filename": "inv_004_missing_fields.pdf",
+      "file_type": "pdf",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "ocr_used": false,
+      "processing_time_ms": 1.78,
+      "field_accuracy_pct": 100.0,
+      "needs_manual_review": true,
+      "validation_rules": [
+        "missing_required_field",
+        "missing_required_field"
+      ],
+      "fields": {
+        "invoice_number": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        },
+        "invoice_date": {
+          "expected": "2026-03-20",
+          "actual": "2026-03-20",
+          "match": true
+        },
+        "supplier_name": {
+          "expected": "Papertrail Services",
+          "actual": "Papertrail Services",
+          "match": true
+        },
+        "customer_name": {
+          "expected": "Horizon Corp",
+          "actual": "Horizon Corp",
+          "match": true
+        },
+        "subtotal": {
+          "expected": 300.0,
+          "actual": 300.0,
+          "match": true
+        },
+        "tax": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        },
+        "total": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        },
+        "currency": {
+          "expected": "EUR",
+          "actual": "EUR",
+          "match": true
+        }
+      }
+    },
+    {
+      "filename": "inv_005_duplicate.pdf",
+      "file_type": "pdf",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "ocr_used": false,
+      "processing_time_ms": 2.0,
+      "field_accuracy_pct": 100.0,
+      "needs_manual_review": true,
+      "validation_rules": [
+        "duplicate_invoice"
+      ],
+      "fields": {
+        "invoice_number": {
+          "expected": "INV-2026-001",
+          "actual": "INV-2026-001",
+          "match": true
+        },
+        "invoice_date": {
+          "expected": "2026-03-10",
+          "actual": "2026-03-10",
+          "match": true
+        },
+        "supplier_name": {
+          "expected": "Acme Logistics Ltd",
+          "actual": "Acme Logistics Ltd",
+          "match": true
+        },
+        "customer_name": {
+          "expected": "Northstar Retail Inc",
+          "actual": "Northstar Retail Inc",
+          "match": true
+        },
+        "subtotal": {
+          "expected": 700.0,
+          "actual": 700.0,
+          "match": true
+        },
+        "tax": {
+          "expected": 70.0,
+          "actual": 70.0,
+          "match": true
+        },
+        "total": {
+          "expected": 770.0,
+          "actual": 770.0,
+          "match": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "match": true
+        }
+      }
+    },
+    {
+      "filename": "inv_006_clean_scan.png",
+      "file_type": "image",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "ocr_used": true,
+      "processing_time_ms": 11534.96,
+      "field_accuracy_pct": 100.0,
+      "needs_manual_review": true,
+      "validation_rules": [
+        "line_items_subtotal_mismatch"
+      ],
+      "fields": {
+        "invoice_number": {
+          "expected": "INV-2026-006",
+          "actual": "INV-2026-006",
+          "match": true
+        },
+        "invoice_date": {
+          "expected": "2026-03-22",
+          "actual": "2026-03-22",
+          "match": true
+        },
+        "supplier_name": {
+          "expected": "Apex Hosting Inc",
+          "actual": "Apex Hosting Inc",
+          "match": true
+        },
+        "customer_name": {
+          "expected": "Vertex Labs",
+          "actual": "Vertex Labs",
+          "match": true
+        },
+        "subtotal": {
+          "expected": 800.0,
+          "actual": 800.0,
+          "match": true
+        },
+        "tax": {
+          "expected": 80.0,
+          "actual": 80.0,
+          "match": true
+        },
+        "total": {
+          "expected": 880.0,
+          "actual": 880.0,
+          "match": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "match": true
+        }
+      }
+    },
+    {
+      "filename": "inv_007_noisy_scan.jpg",
+      "file_type": "image",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "ocr_used": true,
+      "processing_time_ms": 4811.77,
+      "field_accuracy_pct": 100.0,
+      "needs_manual_review": false,
+      "validation_rules": [],
+      "fields": {
+        "invoice_number": {
+          "expected": "INV-2026-007",
+          "actual": "INV-2026-007",
+          "match": true
+        },
+        "invoice_date": {
+          "expected": "2026-03-25",
+          "actual": "2026-03-25",
+          "match": true
+        },
+        "supplier_name": {
+          "expected": "Orion Security Co",
+          "actual": "Orion Security Co",
+          "match": true
+        },
+        "customer_name": {
+          "expected": "Metro Health",
+          "actual": "Metro Health",
+          "match": true
+        },
+        "subtotal": {
+          "expected": 800.0,
+          "actual": 800.0,
+          "match": true
+        },
+        "tax": {
+          "expected": 80.0,
+          "actual": 80.0,
+          "match": true
+        },
+        "total": {
+          "expected": 880.0,
+          "actual": 880.0,
+          "match": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "match": true
+        }
+      }
+    },
+    {
+      "filename": "ledger_008_multisheet.xlsx",
+      "file_type": "spreadsheet",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "ocr_used": false,
+      "processing_time_ms": 170.89,
+      "field_accuracy_pct": 100.0,
+      "needs_manual_review": true,
+      "validation_rules": [
+        "duplicate_invoice"
+      ],
+      "fields": {
+        "invoice_number": {
+          "expected": "INV-2026-001",
+          "actual": "INV-2026-001",
+          "match": true
+        },
+        "invoice_date": {
+          "expected": "2026-03-10",
+          "actual": "2026-03-10",
+          "match": true
+        },
+        "supplier_name": {
+          "expected": "Acme Logistics Ltd",
+          "actual": "Acme Logistics Ltd",
+          "match": true
+        },
+        "customer_name": {
+          "expected": "Northstar Retail Inc",
+          "actual": "Northstar Retail Inc",
+          "match": true
+        },
+        "subtotal": {
+          "expected": 700.0,
+          "actual": 700.0,
+          "match": true
+        },
+        "tax": {
+          "expected": 70.0,
+          "actual": 70.0,
+          "match": true
+        },
+        "total": {
+          "expected": 770.0,
+          "actual": 770.0,
+          "match": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "match": true
+        }
+      }
+    },
+    {
+      "filename": "inv_009_export.csv",
+      "file_type": "spreadsheet",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "ocr_used": false,
+      "processing_time_ms": 2.5,
+      "field_accuracy_pct": 100.0,
+      "needs_manual_review": false,
+      "validation_rules": [],
+      "fields": {
+        "invoice_number": {
+          "expected": "INV-2026-009",
+          "actual": "INV-2026-009",
+          "match": true
+        },
+        "invoice_date": {
+          "expected": "2026-03-28",
+          "actual": "2026-03-28",
+          "match": true
+        },
+        "supplier_name": {
+          "expected": "GreenLeaf Packaging",
+          "actual": "GreenLeaf Packaging",
+          "match": true
+        },
+        "customer_name": {
+          "expected": "Urban Mart",
+          "actual": "Urban Mart",
+          "match": true
+        },
+        "subtotal": {
+          "expected": 250.0,
+          "actual": 250.0,
+          "match": true
+        },
+        "tax": {
+          "expected": 25.0,
+          "actual": 25.0,
+          "match": true
+        },
+        "total": {
+          "expected": 275.0,
+          "actual": 275.0,
+          "match": true
+        },
+        "currency": {
+          "expected": "USD",
+          "actual": "USD",
+          "match": true
+        }
+      }
+    },
+    {
+      "filename": "corrupted_010.pdf",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "processing_time_ms": 0.31,
+      "error": "Corrupted or unreadable PDF: Stream has ended unexpectedly"
+    },
+    {
+      "filename": "corrupted_011.png",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "processing_time_ms": 42.59,
+      "error": "Corrupted or unreadable image: cannot identify image file 'C:\\\\Users\\\\masfi\\\\OneDrive\\\\Documents\\\\Projects\\\\DocIntelligence\\\\evaluation\\\\dataset\\\\corrupted_011.png'"
+    }
+  ]
+}
